@@ -1,3 +1,3 @@
 # Lua Wiki
 
-  * Tips
+  * [[Tips|Lua:Tips]]
