@@ -1,3 +1,4 @@
 # Lua Wiki
 
-  * [[Tips|Lua:Tips]]
+  * [[Lua基礎|basic]]
+  * [[Love2d Tips|Love2d:Tips]]
