@@ -32,4 +32,12 @@ requireでLuaファイルを読み込む場合は不要。
       love.window.setFullscreen( fullScreen, 'exclusive' )
     end
 
+# リソース自動読み込み
+
+
+
 # スプライト
+
+# デバッグモード
+
+`deug.debug()`でデバッグモードに入る。使い方は要調査。
