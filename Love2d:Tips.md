@@ -24,7 +24,7 @@ requireでLuaファイルを読み込む場合は不要。
       end
     end
 
-フルスクリーンをF4キーで切り替えるには以下のコードをlove.keypressedに追加。\\ 
+フルスクリーンをF4キーで切り替えるには以下のコードをlove.keypressedに追加。  
 ※ love.loadで変数fullScreenを初期化すること。
 
     if key == 'f4' then
