@@ -38,6 +38,50 @@ requireでLuaファイルを読み込む場合は不要。
 
 # スプライト
 
+    --[[
+      Sprite管理
+      ※ ファイル名末尾の_YxXから、パターン数を取得する。
+    ]]
+    Sprite = {
+      img = nil,
+      ptn = nil,
+      quads = nil,
+      new = function(path)
+        local obj = {}
+        setmetatable(obj, {__index = Sprite})
+        -- 画像読み込み
+        obj.img = love.graphics.newImage(path)
+        local matchGrp = {0,0,0}
+        local i = 1
+        local yn, xn = string.match(path, "_(%d+)x(%d+)")
+        local name = matchGrp[1]
+        -- パターン数取得
+        obj.ptn = {tonumber(yn), tonumber(xn)}
+        local w = obj.img:getWidth() / xn
+        local h = obj.img:getHeight() / yn
+        -- パターンごとのQuad作成
+        obj.quads = {}
+        for y = 1, yn do
+          table.insert(obj.quads, {})
+          for x = 1, xn do
+            table.insert(
+              obj.quads[y], 
+              love.graphics.newQuad(
+                (x-1)*w, (y-1)*h, 
+                w, h, 
+                obj.img:getWidth(), obj.img:getHeight())
+              )
+          end
+        end
+        return obj
+      end,
+      draw = function(self, yptn, xptn, x, y, sx, sy, ox, oy, kx, ky)
+        assert(1 <= xptn and xptn <= self.ptn[2]) 
+        assert(1 <= yptn and yptn <= self.ptn[1]) 
+        love.graphics.draw(self.img, self.quads[yptn][xptn], x, y, sx, sy, ox, oy, kx, ky)
+      end
+      }
+
 # デバッグモード
 
 `deug.debug()`でデバッグモードに入る。使い方は要調査。
