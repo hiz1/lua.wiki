@@ -33,7 +33,7 @@ requireでLuaファイルを読み込む場合は不要。
     end
 
 # リソース自動読み込み
-[Gist](https://gist.github.com/hiz1/8745f65b6b4a94b837107207ca9027e6)
+[Gist](https://gist.github.com/hiz1/7db96b28d1ab38a62236b2a50fea30b7)
 
 
 # スプライト
@@ -81,6 +81,9 @@ requireでLuaファイルを読み込む場合は不要。
         love.graphics.draw(self.img, self.quads[yptn][xptn], x, y, sx, sy, ox, oy, kx, ky)
       end
       }
+
+# Animation管理
+[Gist](https://gist.github.com/hiz1/68747d642337752bb3c55999838a9037)
 
 # デバッグモード
 
