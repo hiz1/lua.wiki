@@ -9,12 +9,16 @@
 機能的にはとてもよい。Windowから色々揃ってる。  
 でも日本語入力がうまくなくて1文字ずつしか入力できない。
 
+コードはC言語なので改造は面倒そう。
+
 ### [[SUIT|http://suit.readthedocs.io/en/latest/]]
 
 ![](https://7dmuma-ch3301.files.1drv.com/y4mCzNx3T8HeKWIEx92p8esP74uMfvqJgEMmpQcC_E-rn99QkCboxz2lUhxVnfTrj9CtBItFQEX0eccn4J9xGeihiCcnUcVkRew5F90QdEA14da0zN18EmOQ4_FFCcCEqYd6fDclZNHxeQARC8kSZ-sF08zJ-NJa-LuyEwU8QwaXL32yNW4nBQ0msprEwnYdxi_88UX4bX8hrRskc018-3ycA?width=802&height=627&cropmode=none)
 
 機能はしょぼい。けどドキュメントが割と充実してる。  
-全部Luaなので改造しやすい。
+全部Luaなので改造しやすい。行数も少なめだし難しいこともしてなさそう。
+
+これをベースに自分好みのライブラリ作るのもありか。
 
 ### [[LUIGI|https://github.com/airstruck/luigi]]
 
