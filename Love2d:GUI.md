@@ -2,6 +2,8 @@
 
 ## Love2dで使えるGUIライブラリ
 
+[[LOVE GUI Libraries|https://love2d.org/wiki/Graphical_User_Interface]]
+
 ### [[love-nuklear|https://github.com/keharriso/love-nuklear]]
 
 ![](https://7zmuma-ch3301.files.1drv.com/y4m1RA6m2EHn8iMwkIHzmPIz7o_uDqDQT207sSPHzu9Py33iS0lHtPLcyz079Me_2kXbCBcdyHfHZen0U4DYhcSxcKKNmIc3QxyiTMxU6SOjRGmtyT77pQ8TS_xhZ2S2ldGxKl8297bnEe46AIVkUZIPHWQy_1eTlC6VCqe_Dj_0ppS99yo4IZXHeSCUHsE_o4fw_3w4-BSCjXNqs2-DyhceA?width=802&height=627&cropmode=none)
