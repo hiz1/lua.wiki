@@ -15,7 +15,7 @@ APIはモダンな気がする。本家にLuaのドキュメントがあるの�
 
 ### IUPの導入
 
-1. [ダウンロードページ](https://sourceforge.net/projects/iup/files/)から最新のWindows LibrariesのDynamicのLua53のdllをダウンロード。たくさんあるけどLuaと同じbit数・コンパイラを選ばないといけない。iup-3.22-Lua53_Win32_dllw4_lib.zipをダウンロードして、Luaも5.3.4のWin32版をダウンロードした。多分コンパイラも同じ。
+1. [ダウンロードページ](https://sourceforge.net/projects/iup/files/)から最新のWindows LibrariesのDynamicのLua53のdllをダウンロード。たくさんあるけどLuaと同じbit数・コンパイラを選ばないといけない。iup-3.22-Lua53_Win32_dllw4_lib.zipをダウンロードすればZeroBrane StudioのLua5.3で動く。
 2. 以下のmain.luaを書いて、main.luaにダウンロードしたdllを全部置いてluaを実行すれば動くはずなんだけど動かない。
 
     require( "iuplua" )
