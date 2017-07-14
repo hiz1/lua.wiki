@@ -33,6 +33,10 @@ APIはモダンな気がする。本家にLuaのドキュメントがあるの�
             main.lua:2: in main chunk
             [C]: in ?
 
-luaで直接実行は無理？C言語で呼び出しプログラム書かないとダメ？
-
 →iup-3.22_Win32_dllw4_lib.zipもダウンロードしてきてiup.dllを同じフォルダに置いたら動いた。Yahooooo!!
+
+基本機能だけなら、iup.dllとiuplua53.dllだけプロジェクトフォルダにコピーすればOK。
+
+ZeroBrane Studioで動かす場合、main.luaの最初に以下のコードを追加。
+
+    package.cpath = package.cpath .. ";.\\?53.dll"
