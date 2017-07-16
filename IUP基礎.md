@@ -142,3 +142,19 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
       multitext,
       lbl_statusbar,
     }
+
+# ホットキー
+
+ダイアログのコールバックk_anyを定義。
+
+    function dlg:k_any(c)
+      if (c == iup.K_cO) then
+        item_open:action()
+      elseif (c == iup.K_cS) then
+        item_saveas:action()
+      elseif (c == iup.K_cF) then
+        item_find:action()
+      elseif (c == iup.K_cG) then
+        item_goto:action()
+      end
+    end
