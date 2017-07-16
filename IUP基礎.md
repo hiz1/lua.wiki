@@ -1,0 +1,98 @@
+# IUP基礎
+
+サイズは文字列で指定。"100x20"など。"QUARTERxQUARTER"でスクリーンの縦横4分の1サイズ。  
+true/falseも文字列で指定。"YES"/"NO"
+
+コントロールの生成は、コンストラクタの後にオブジェクト書く。
+
+    button = iup.button{title = "OK", size="40x12"}
+
+コールバックはコンストラクタ引数(action)に関数渡すか、コントロールのメソッド作成。
+
+    button = iup.button{title = "OK", size="40x12", action = function(self) return iup.CLOSE end}
+
+    function button:action()
+        -- Exits the main loop
+        return iup.CLOSE  
+    end
+
+## ダイアログ
+
+ファイル選択ダイアログ（保存）呼び出しは、
+
+    local filedlg = iup.filedlg{
+      dialogtype = "SAVE", 
+      filter = "*.txt", 
+      filterinfo = "Text Files",
+    }
+    filedlg:popup(iup.CENTER, iup.CENTER)
+    if (tonumber(filedlg.status) ~= -1) then
+      -- ファイル選択後の処理（filedlg.valueで選択したファイルパスの取得）
+    end
+    filedlg:destroy()
+
+ファイル選択ダイアログ（読み込み）呼び出しは、
+
+    local filedlg = iup.filedlg{
+      dialogtype = "OPEN", 
+      filter = "*.txt", 
+      filterinfo = "Text Files",
+    }
+    filedlg:popup(iup.CENTER, iup.CENTER)
+    if (tonumber(filedlg.status) ~= -1) then
+      -- ファイル選択後の処理（filedlg.valueで選択したファイルパスの取得）
+    end
+    filedlg:destroy()
+
+カスタムダイアログ呼び出しは、
+
+    local line_count = multitext.linecount
+    local lbl_goto = iup.label{title = "Line Number [1-"..line_count.."]:"}
+    local txt_goto = iup.text{mask = iup.MASK_UINT, visiblecolumns = 20} --unsigned integer numbers only
+    
+    local bt_goto_ok = iup.button{title = "OK", text_linecount = 0, padding = "10x2"} 
+    bt_goto_ok.text_linecount = line_count
+    function bt_goto_ok:action()
+      local line_count = tonumber(self.text_linecount)
+      local line = tonumber(txt_goto.value)
+      if (line < 1 or line >= line_count) then
+        iup.Message("Error", "Invalid line number.")
+        return
+      end
+      goto_dlg.status = 1
+      return iup.CLOSE
+    end
+    
+    local bt_goto_cancel = iup.button{title = "Cancel", padding = "10x2"}
+    function bt_goto_cancel:action()
+      goto_dlg.status = 0
+      return iup.CLOSE
+    end
+    
+    local box = iup.vbox{
+      lbl_goto,
+      txt_goto,
+      iup.hbox{
+        iup.fill{},
+        bt_goto_ok,
+        bt_goto_cancel,
+        normalizesize="HORIZONTAL", 
+      },
+      margin = "10x10", 
+      gap = "5",
+    }
+    goto_dlg = iup.dialog{
+      box,
+      title = "Go To Line", 
+      dialogframe = "Yes", 
+      defaultenter = bt_goto_ok, 
+      defaultesc = bt_goto_cancel,
+      parentdialog = iup.GetDialog(self)
+    }
+
+    goto_dlg:popup(iup.CENTERPARENT, iup.CENTERPARENT)
+
+    if (tonumber(goto_dlg.status) == 1) then
+      -- OKボタン押下後の処理（txt_goto.valueで入力内容取得）
+    end
+    goto_dlg:destroy()
