@@ -214,6 +214,16 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
     }
     config:RecentInit(recent_menu, 10)
 
+選択したファイルの読み込み
+
+    function config:recent_cb()
+      local filename = self.title
+      local str = read_file(filename)
+      if (str) then
+        multitext.value = str
+      end
+    end
+
 ## 前回の表示位置・サイズでダイアログ表示
 
     config:DialogShow(dlg, "MainWindow")
