@@ -1,4 +1,4 @@
-# IUP基礎
+# 基礎
 
 サイズは文字列で指定。"100x20"など。"QUARTERxQUARTER"でスクリーンの縦横4分の1サイズ。  
 true/falseも文字列で指定。"YES"/"NO"
@@ -16,7 +16,7 @@ true/falseも文字列で指定。"YES"/"NO"
         return iup.CLOSE  
     end
 
-## ダイアログ
+# ダイアログ
 
 ファイル選択ダイアログ（保存）呼び出しは、
 
