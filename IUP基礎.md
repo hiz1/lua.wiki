@@ -4,6 +4,7 @@ Luaファイルの場所に、iup.dll・iuplua53.dllをコピー。
 
 Hello, world
 
+    package.cpath = package.cpath .. ";.\\?53.dll"
     require("iuplua")
     
     iup.Message("Hello World 1","Hello world from IUP.")
@@ -386,3 +387,18 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
       menu = menu,
       close_cb = item_exit.action
     }
+
+#コマンドライン引数
+
+    -- open a file from the command line (allow file association in Windows)
+    if (arg and arg[1]) then
+      filename = arg[1]
+      open_file(dlg, filename)
+    end
+
+# 外部ヘルプ
+
+    function item_help:action()
+      iup.Help("http://www.tecgraf.puc-rio.br/iup")
+    end
+
