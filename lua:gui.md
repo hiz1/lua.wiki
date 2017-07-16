@@ -41,20 +41,3 @@ ZeroBrane Studioで動かす場合、main.luaの最初に以下のコードを�
 
     package.cpath = package.cpath .. ";.\\?53.dll"
 
-### IUP基礎
-
-サイズは文字列で指定。"100x20"など。"QUARTERxQUARTER"でスクリーンの縦横4分の1サイズ。  
-true/falseも文字列で指定。"YES"/"NO"
-
-コントロールの生成は、コンストラクタの後にオブジェクト書く。
-
-    button = iup.button{title = "OK", size="40x12"}
-
-コールバックはコンストラクタ引数(action)に関数渡すか、コントロールのメソッド作成。
-
-    button = iup.button{title = "OK", size="40x12", action = function(self) return iup.CLOSE end}
-
-    function button:action()
-        -- Exits the main loop
-        return iup.CLOSE  
-    end
