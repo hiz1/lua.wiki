@@ -241,3 +241,72 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
 ## 前回の表示位置・サイズでダイアログ表示
 
     config:DialogShow(dlg, "MainWindow")
+
+# クリップボード
+
+クリップボード用メニューアイテム作成
+
+    item_copy = iup.item{title="&Copy\tCtrl+C"}
+    item_paste = iup.item{title="&Paste\tCtrl+V"}
+    item_cut = iup.item{title="Cu&t\tCtrl+X"}
+    item_delete = iup.item{title="&Delete\tDel"}
+    item_select_all = iup.item{title="Select &All\tCtrl+A"}
+
+クリップボード用コールバック作成
+
+    function item_paste:action()
+      local clipboard = iup.clipboard{}
+      multitext.insert = clipboard.text
+      clipboard:destroy()
+      return iup.IGNORE  -- avoid system processing for hot keys, to correctly parse line feed
+    end
+    
+    function item_cut:action()
+      local clipboard = iup.clipboard{text = multitext.selectedtext}
+      multitext.selectedtext = ""
+      clipboard:destroy()
+    end
+    
+    function item_delete:action()
+      multitext.selectedtext = ""
+    end
+
+    function item_select_all:action()
+      iup.SetFocus(multitext)
+      multitext.selection = "ALL"
+    end
+
+メニュー設定
+
+    edit_menu = iup.menu{
+      item_cut,
+      item_copy,
+      item_paste,
+      item_delete,
+      iup.separator{},
+      item_find, 
+      item_goto,
+      iup.separator{},
+      item_select_all
+      }
+    function edit_menu:open_cb()
+      local clipboard = iup.clipboard{}
+    
+      if (not clipboard.textavailable) then
+        item_paste.active = "NO"
+      else
+        item_paste.active = "YES"
+      end
+    
+      if (not multitext.selectedtext) then
+        item_cut.active = "NO"
+        item_delete.active = "NO"
+        item_copy.active = "NO"
+      else
+        item_cut.active = "YES"
+        item_delete.active = "YES"
+        item_copy.active = "YES"
+      end
+
+      clipboard:destroy()
+    end
