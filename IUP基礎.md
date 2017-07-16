@@ -99,6 +99,9 @@ true/falseも文字列で指定。"YES"/"NO"
 
 # ツールバー・ステータスバー
 
+ツールバー・ステータスバ－は特別なコントロールではない。  
+単純にダイアログの上下に置かれる横幅100%のコントロール。
+
 ## ツールバー
 
 標準アイコンを使うために、以下のモジュールをrequireする。
@@ -132,3 +135,10 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
 
 # ステータスバー
 
+    lbl_statusbar = iup.label{title = "Lin 1, Col 1", expand = "HORIZONTAL", padding = "10x5"}
+
+    vbox = iup.vbox{
+      toolbar_hb,
+      multitext,
+      lbl_statusbar,
+    }
