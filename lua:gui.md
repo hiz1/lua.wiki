@@ -41,3 +41,6 @@ ZeroBrane Studioで動かす場合、main.luaの最初に以下のコードを�
 
     package.cpath = package.cpath .. ";.\\?53.dll"
 
+### IUPの基礎
+
+[IUP基礎](https://github.com/hiz1/lua/wiki/IUP基礎)
