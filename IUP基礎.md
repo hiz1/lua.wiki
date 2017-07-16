@@ -145,6 +145,8 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
 
 # ホットキー
 
+## ショートカットキー
+
 ダイアログのコールバックk_anyを定義。
 
     function dlg:k_any(c)
@@ -158,3 +160,50 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
         item_goto:action()
       end
     end
+
+## ホットキー
+
+ホットキーの直前に&を記述。
+
+    item_open = iup.item{title="&Open...\tCtrl+O"}
+    item_saveas = iup.item{title="Save &As...\tCtrl+S"}
+    item_font = iup.item{title="&Font (Ctrl+F)"}
+    item_about = iup.item{title="&About..."}
+    item_find = iup.item{title="&Find...\tCtrl+F"}
+    item_goto = iup.item{title="&Go To..."}
+    item_exit = iup.item{title="E&xit"}
+
+# コンフィグファイル
+
+## 初期化
+
+    config = iup.config{}
+    config.app_name = "simple_notepad"
+    config:Load()
+
+## 書き込み
+
+    config:SetVariable("MainWindow", "Font", fontdlg.value)
+
+## 読み込み
+
+    config:SetVariable("MainWindow", "Font", fontdlg.value)
+
+
+## 最近のファイル一覧更新
+
+    config:RecentUpdate(filename)
+
+## 最近のファイル一覧表示
+
+    recent_menu = iup.menu{}
+    file_menu = iup.menu{
+      item_open,
+      item_saveas,
+      iup.submenu{title="Recent &Files", recent_menu},
+      iup.separator{},
+      item_exit
+    }
+    config:RecentInit(recent_menu, 10)
+
+
