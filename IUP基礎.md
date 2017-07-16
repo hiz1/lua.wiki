@@ -328,3 +328,61 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
       end
       iup.Refresh(bar)  -- refresh the dialog layout
     end
+
+# ファイルドロップ
+
+    function multitext:dropfiles_cb(filename)
+      if (save_check(self)) then
+       open_file(self, filename)
+      end
+    end
+
+    dlg = iup.dialog{
+      vbox,
+      title = "Simple Notepad",
+      size = "HALFxHALF",
+      menu = menu,
+      multitext = multitext,
+      dropfiles_cb = multitext.dropfiles_cb,
+    }
+
+# 終了時保存チェック
+
+    function save_check(ih)
+      local dlg = iup.GetDialog(ih)
+      local multitext = dlg.multitext
+      
+      if (multitext.dirty) then
+        local resp = iup.Alarm("Warning", "File not saved! Save it now?", "Yes", "No", "Cancel")
+        if resp == 1 then -- save the changes and continue
+          save_file(multitext)
+        elseif resp == 3 then  -- cancel
+          return false
+        else  -- ignore the changes and continue
+        end
+      end
+      return true
+    end
+
+    function multitext:valuechanged_cb()
+      self.dirty = "YES"
+    end
+
+    function item_exit:action()
+      if not save_check(self) then
+        return iup.IGNORE  -- to abort the CLOSE_CB callback
+      end
+      
+      config:DialogClosed(iup.GetDialog(self), "MainWindow")
+      config:Save()
+      config:destroy()
+      return iup.CLOSE
+    end
+
+    dlg = iup.dialog{
+      vbox,
+      title = "Simple Notepad",
+      size = "HALFxHALF",
+      menu = menu,
+      close_cb = item_exit.action
+    }
