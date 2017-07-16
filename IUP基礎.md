@@ -96,3 +96,39 @@ true/falseも文字列で指定。"YES"/"NO"
       -- OKボタン押下後の処理（txt_goto.valueで入力内容取得）
     end
     goto_dlg:destroy()
+
+# ツールバー・ステータスバー
+
+## ツールバー
+
+標準アイコンを使うために、以下のモジュールをrequireする。
+
+    require("iupluaimglib")
+
+iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー。
+
+    btn_open = iup.button{image = "IUP_FileOpen", flat = "Yes", action = item_open.action, canfocus="No", tip = "Open (Ctrl+O)"}
+    btn_save = iup.button{image = "IUP_FileSave", flat = "Yes", action = item_saveas.action, canfocus="No", tip = "Save (Ctrl+S)"}
+    btn_find = iup.button{image = "IUP_EditFind", flat = "Yes", action = item_find.action, canfocus="No", tip = "Find (Ctrl+F)"}
+
+    toolbar_hb = iup.hbox{
+      btn_open,
+      btn_save,
+      iup.label{separator="VERTICAL"},
+      btn_find,
+      margin = "5x5",
+      gap = 2,
+      }
+    vbox = iup.vbox{
+      toolbar_hb,
+      multitext
+    }
+    dlg = iup.dialog{
+      vbox,
+      title = "Simple Notepad",
+      size = "QUARTERxQUARTER",
+      menu = menu
+    }
+
+# ステータスバー
+
