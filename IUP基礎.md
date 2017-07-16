@@ -214,4 +214,6 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
     }
     config:RecentInit(recent_menu, 10)
 
+## 前回の表示位置・サイズでダイアログ表示
 
+    config:DialogShow(dlg, "MainWindow")
