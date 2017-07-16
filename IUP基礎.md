@@ -310,3 +310,21 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
 
       clipboard:destroy()
     end
+
+# ダイナミックレイアウト
+
+ステータスバー・ツールバーの表示・非表示を切り替える場合  
+※ floatingがNOだと非表示にしてもその場所にスペースが空いてしまう。
+
+    function toggle_bar_visibility(item, bar)
+      if (item.value == "ON") then
+        bar.floating = "YES"
+        bar.visible = "NO"
+        item.value = "OFF"
+      else
+        bar.floating = "NO"
+        bar.visible = "YES"
+        item.value = "ON"
+      end
+      iup.Refresh(bar)  -- refresh the dialog layout
+    end
