@@ -183,12 +183,12 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
 
 ## 終了時の保存
 
-function item_exit:action()
-  config:DialogClosed(iup.GetDialog(self), "MainWindow")
-  config:Save()
-  config:destroy()
-  return iup.CLOSE
-end
+    function item_exit:action()
+      config:DialogClosed(iup.GetDialog(self), "MainWindow")
+      config:Save()
+      config:destroy()
+      return iup.CLOSE
+    end
 
 ## 書き込み
 
