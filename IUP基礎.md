@@ -1,5 +1,19 @@
 # 基礎
 
+Luaファイルの場所に、iup.dll・iuplua53.dllをコピー。
+
+Hello, world
+
+    require("iuplua")
+    
+    iup.Message("Hello World 1","Hello world from IUP.")
+    
+    -- to be able to run this script inside another context
+    if (iup.MainLoopLevel()==0) then
+      iup.MainLoop()
+      iup.Close()
+    end
+
 サイズは文字列で指定。"100x20"など。"QUARTERxQUARTER"でスクリーンの縦横4分の1サイズ。  
 true/falseも文字列で指定。"YES"/"NO"
 
