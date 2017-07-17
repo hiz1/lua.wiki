@@ -410,3 +410,10 @@ IMライブラリが別途必要。
 
 im-3.12-Lua53_Win32_dllw4_lib.zip・im-3.12_Win32_dllw4_lib.zipをダウンロードしてim.dll・imlua53.dll・zlib1.dllをコピーする。
 
+## OpenGL
+
+luaGLライブラリが別途必要。
+
+[ダウンロードリンク](https://sourceforge.net/projects/luagl/files/1.11/Windows%20Libraries/)からDLLダウンロード。
+
+iupgl.dll・iupluagl53.dll・luagl.dll・luagl_base.dll・luaglu.dllをコピー。
