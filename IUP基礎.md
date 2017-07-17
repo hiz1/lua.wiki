@@ -402,3 +402,6 @@ iupluaimglib53.dll・iupimglib.dllをluaファイルのフォルダにコピー�
       iup.Help("http://www.tecgraf.puc-rio.br/iup")
     end
 
+# グラフィック
+
+IMライブラリが別途必要。ビルドして作るしかない？
