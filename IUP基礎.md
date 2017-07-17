@@ -478,6 +478,50 @@ luaGLライブラリが別途必要。
 
 iupgl.dll・iupluagl53.dll・luagl.dll・luagl_base.dll・luaglu.dllをコピー。
 
+キャンバス作成
+
+    canvas = iup.glcanvas{
+      config = config,
+      dirty = nil,
+      buffer = "DOUBLE",
+    }
+
+キャンバス描画
+
+    function canvas:action()
+      local image = canvas.image
+      local canvas_width, canvas_height = string.match(canvas.drawsize,"(%d*)x(%d*)")
+    
+      canvas:MakeCurrent()
+    
+      -- OpenGL configuration
+      gl.PixelStore(gl.UNPACK_ALIGNMENT, 1)           -- image data alignment is 1
+    
+      gl.Viewport(0, 0, canvas_width, canvas_height)
+    
+      gl.MatrixMode(gl.PROJECTION)
+      gl.LoadIdentity()
+      gl.Ortho(0, canvas_width, 0, canvas_height, -1, 1)
+    
+      gl.MatrixMode(gl.MODELVIEW)
+      gl.LoadIdentity()
+    
+      -- draw the background 
+      local background = config:GetVariableDef("Canvas", "Background", "255 255 255")
+      local r, g, b = string.match(background, "(%d*) (%d*) (%d*)")
+      gl.ClearColor(r / 255, g / 255, b / 255, 1)
+      gl.Clear(gl.COLOR_BUFFER_BIT)
+    
+      -- draw the image at the center of the canvas 
+      if (image) then
+        local x = (canvas_width - image:Width()) / 2
+        local y = (canvas_height - image:Height()) / 2
+        gl.RasterPos(x, y)  -- this will not work for negative values, an OpenGL limitation 
+        gl.DrawPixelsRaw(image:Width(), image:Height(), gl.RGB, gl.UNSIGNED_BYTE, canvas.gldata)  -- no zoom support, must use texture
+      end
+    
+      canvas:SwapBuffers()
+    end
 
 
 ## CD(Canvas Draw)
@@ -487,3 +531,35 @@ CDライブラリが別途必要。
 [ダウンロードリンク](http://webserver2.tecgraf.puc-rio.br/im/en/download_tips.html)からDLLダウンロードできる。
 
 CDのDLL・luacdのDLLを全部コピー、cdim.dll・cdluaim53.dllをコピー。
+
+キャンバス作成
+
+    canvas = iup.canvas{
+      config = config,
+      dirty = nil,
+    }
+
+キャンバス描画
+
+    function canvas:action()
+      local image = canvas.image
+      local canvas_width, canvas_height = string.match(canvas.drawsize,"(%d*)x(%d*)")
+      local cd_canvas = canvas.cdCanvas
+    
+      cd_canvas:Activate()
+    
+      -- draw the background 
+      local background = config:GetVariableDef("Canvas", "Background", "255 255 255")
+      local r, g, b = string.match(background, "(%d*) (%d*) (%d*)")
+      cd_canvas:Background(cd.EncodeColor(r, g, b))
+      cd_canvas:Clear()
+    
+      -- draw the image at the center of the canvas 
+      if (image) then
+        local x = math.floor((canvas_width - image:Width()) / 2)
+        local y = math.floor((canvas_height - image:Height()) / 2)
+        image:cdCanvasPutImageRect(cd_canvas, x, y, image:Width(), image:Height(), 0, 0, 0, 0)
+      end
+    
+      cd_canvas:Flush()
+    end
