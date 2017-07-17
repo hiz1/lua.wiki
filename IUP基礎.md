@@ -417,3 +417,11 @@ luaGLライブラリが別途必要。
 [ダウンロードリンク](https://sourceforge.net/projects/luagl/files/1.11/Windows%20Libraries/)からDLLダウンロード。
 
 iupgl.dll・iupluagl53.dll・luagl.dll・luagl_base.dll・luaglu.dllをコピー。
+
+## CD(Canvas Draw)
+
+CDライブラリが別途必要。
+
+[ダウンロードリンク](http://webserver2.tecgraf.puc-rio.br/im/en/download_tips.html)からDLLダウンロードできる。
+
+CDのDLL・luacdのDLLを全部コピー、cdim.dll・cdluaim53.dllをコピー。
