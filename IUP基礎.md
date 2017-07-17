@@ -418,6 +418,66 @@ luaGLライブラリが別途必要。
 
 iupgl.dll・iupluagl53.dll・luagl.dll・luagl_base.dll・luaglu.dllをコピー。
 
+require
+
+    require("iuplua")
+    require("iupluaimglib")
+    require("imlua")
+    require("iupluaim")
+
+画像ファイル読み込み
+
+    function read_file(filename)
+      local image, err = im.FileImageLoadBitmap(filename, 0)
+      if (err) then
+        show_error(im.ErrorStr(err), true)
+      else
+        -- we are going to support only RGB images with no alpha
+        image:RemoveAlpha()
+        if (image:ColorSpace() ~= im.RGB) then
+          local new_image = im.ImageCreateBased(image, nil, nil, im.RGB, nil)            
+    
+          im.ConvertColorSpace(image, new_image)
+          image:Destroy()
+    
+          image = new_image
+        end
+      end
+      return image
+    end
+    
+    function write_file(filename, image)
+      local format = image:GetAttribString("FileFormat")
+      local err = im.FileImageSave(filename, format, image)
+      if (err and err ~= im.ERR_NONE) then
+        show_error(im.ErrorStr(err), true)
+        return false
+      end
+      return true
+    end
+
+画像新規作成
+
+    local image = im.ImageCreate(width, height, im.RGB, im.BYTE)
+
+キャンバス作成
+
+    config = iup.config{}
+    config.app_name = "simple_paint"
+    config:Load()
+
+    canvas = iup.canvas{
+      config = config,
+      dirty = nil,
+    }
+
+    dlg = iup.dialog{
+      vbox,
+      title = "Simple Paint",
+      size = "HALFxHALF",
+      canvas = canvas
+    }
+
 ## CD(Canvas Draw)
 
 CDライブラリが別途必要。
