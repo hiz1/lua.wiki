@@ -408,5 +408,5 @@ IMライブラリが別途必要。
 
 [ダウンロードリンク](http://webserver2.tecgraf.puc-rio.br/im/en/download_tips.html)からDLLダウンロードできる。
 
-im-3.12-Lua53_Win32_dllw4_lib.zip・im-3.12_Win32_dllw4_lib.zipをダウンロードしてim.dll・imlua53.dllをコピーしたがエラーが出る。
+im-3.12-Lua53_Win32_dllw4_lib.zip・im-3.12_Win32_dllw4_lib.zipをダウンロードしてim.dll・imlua53.dll・zlib1.dllをコピーする。
 
