@@ -410,6 +410,8 @@ IMライブラリが別途必要。
 
 im-3.12-Lua53_Win32_dllw4_lib.zip・im-3.12_Win32_dllw4_lib.zipをダウンロードしてim.dll・imlua53.dll・zlib1.dllをコピーする。
 
+Canvas Drawと一緒に使う場合、v3は一部しか互換性ない。v2は完全な互換性がある。
+
 require
 
     require("iuplua")
