@@ -459,6 +459,14 @@ require
 
 キャンバス作成
 
+```lua
+function canvas:map_cb()
+  cd_canvas = cd.CreateCanvas(cd.IUPDBUFFER, canvas)
+  canvas.cdCanvas = cd_canvas
+end
+```
+
+```lua
     config = iup.config{}
     config.app_name = "simple_paint"
     config:Load()
@@ -474,7 +482,7 @@ require
       size = "HALFxHALF",
       canvas = canvas
     }
-
+```
 ## OpenGL
 
 luaGLライブラリが別途必要。
