@@ -464,6 +464,10 @@ function canvas:map_cb()
   cd_canvas = cd.CreateCanvas(cd.IUPDBUFFER, canvas)
   canvas.cdCanvas = cd_canvas
 end
+function canvas:unmap_cb()
+  local cd_canvas = canvas.cdCanvas
+  cd_canvas:Kill()
+end
 ```
 
 ```lua
