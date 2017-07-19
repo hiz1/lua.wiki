@@ -460,17 +460,6 @@ require
 キャンバス作成
 
 ```lua
-function canvas:map_cb()
-  cd_canvas = cd.CreateCanvas(cd.IUPDBUFFER, canvas)
-  canvas.cdCanvas = cd_canvas
-end
-function canvas:unmap_cb()
-  local cd_canvas = canvas.cdCanvas
-  cd_canvas:Kill()
-end
-```
-
-```lua
     config = iup.config{}
     config.app_name = "simple_paint"
     config:Load()
@@ -550,6 +539,17 @@ CDライブラリが別途必要。
 CDのDLL・luacdのDLLを全部コピー、cdim.dll・cdluaim53.dllをコピー。
 
 キャンバス作成
+
+```lua
+function canvas:map_cb()
+  cd_canvas = cd.CreateCanvas(cd.IUPDBUFFER, canvas)
+  canvas.cdCanvas = cd_canvas
+end
+function canvas:unmap_cb()
+  local cd_canvas = canvas.cdCanvas
+  cd_canvas:Kill()
+end
+```
 
     canvas = iup.canvas{
       config = config,
