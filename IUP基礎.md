@@ -413,6 +413,8 @@ im-3.12-Lua53_Win32_dllw4_lib.zip・im-3.12_Win32_dllw4_lib.zipをダウンロ�
 Canvas Drawと一緒に使う場合、v2は完全な互換性がある。v3で一緒に使う場合、 Bitmapしか使えない。  
 imFileImageLoadBitmapで画像ファイルを読み込むか、imImageをimConvertToBitmapでBitmapに変換する必要あり。
 
+IMは画像編集ソフト作るので無ければimFileImageLoadBitmapだけ使えれば問題なさそう。後はCanvas Drawでなんとかする。
+
 require
 
     require("iuplua")
