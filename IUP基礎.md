@@ -567,6 +567,24 @@ CDのDLL・luacdのDLLを全部コピー、cdim.dll・cdluaim53.dllをコピー�
 # ツールボックス
 
 ```lua
+function tool_action_cb(ih, state)
+  if (state == 1) then
+    local tool_index = tonumber(ih.toolindex)
+    toolbox.toolindex = tool_index
+
+    if (tool_index == 0) then
+      canvas.cursor = "ARROW"
+    else
+      canvas.cursor = "CROSS"
+    end
+    if (tool_index == 8) then
+      tool_get_text()
+    end  
+  end
+end
+```
+
+```lua
 gbox = iup.gridbox{
   iup.toggle{toolindex=0, image=load_image_PaintPointer(), value="ON", flat="Yes", tip="Pointer", action = tool_action_cb},
   iup.toggle{toolindex=1, image=load_image_PaintColorPicker(), flat="Yes", tip="Color Picker", action = tool_action_cb},
