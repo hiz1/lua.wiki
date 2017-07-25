@@ -2,6 +2,8 @@
 
 Luaファイルの場所に、iup.dll・iuplua53.dllをコピー。
 
+※ package.cpathで別のフォルダ指定してそこにdll置いてもダメっぽい。
+
 Hello, world
 
     package.cpath = package.cpath .. ";.\\?53.dll"
