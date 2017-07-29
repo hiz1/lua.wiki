@@ -33,6 +33,19 @@ true/falseも文字列で指定。"YES"/"NO"
         return iup.CLOSE  
     end
 
+# バッチファイル実行
+
+以下のようなバッチファイルを用意。
+
+```
+@echo off
+D:
+cd D:\Develop\lua\iup\test001
+lua53 main.lua %1
+```
+
+バッチファイルのショートカットを作成し、実行時の大きさを「最小化」に設定。
+
 # ダイアログ
 
 ファイル選択ダイアログ（保存）呼び出しは、
